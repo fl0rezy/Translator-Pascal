@@ -1,0 +1,31 @@
+grammar Pascal;
+
+NUMBER  : [0-9]+ ;
+WS      : [ \t\r\n]+ -> skip ;
+SEP     : ';' ;
+ASSIGN  : '=' ;
+PLUS    : '+' ;
+MINUS   : '-' ;
+MUL     : '*' ;
+DIV     : '/' ;
+LPAREN  : '(' ;
+RPAREN  : ')' ;
+GT      : '>' ;
+LT      : '<' ;
+IF      : 'if' ;
+ELSE    : 'else' ;
+WHILE   : 'while' ;
+BEGIN   : 'begin' ;
+END     : 'end' ;
+ID      : [a-zA-Z_][a-zA-Z_0-9]* ;
+
+prog        : statement+ EOF ;
+statement   : assignment | ifStat | whileStat | compoundStat ;
+assignment  : ID ASSIGN expr SEP ;
+ifStat      : IF LPAREN cond RPAREN statement (ELSE statement)? ;
+whileStat   : WHILE LPAREN cond RPAREN statement ;
+compoundStat: BEGIN statement* END ;
+cond        : expr (GT | LT) expr ;
+expr        : expr (PLUS | MINUS) term | term ;
+term        : term (MUL | DIV) factor | factor ;
+factor      : NUMBER | ID | LPAREN expr RPAREN ;
